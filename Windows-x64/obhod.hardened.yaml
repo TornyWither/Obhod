@@ -1,0 +1,210 @@
+# obhod — усиленная конфигурация.
+# ЭТО ОТДЕЛЬНЫЙ ФАЙЛ, рабочий ~/.config/obhod/obhod.yaml не перезаписан.
+# Применение: остановить прокси, скопировать этот файл на место рабочего,
+# запустить. Откат: вернуть прежний файл.
+#
+# Все ключи ниже сверены с yaml-тегами, извлечёнными из самого бинарника
+# (`strings obhod.exe | grep 'yaml:"'`). Скрытых опций нет: если ключа нет
+# в этом списке, obhod его не читает. При этом сборка, которая лежит в этом
+# репозитории, не содержит TUN и внешнего движка zapret: такие блоки ядро
+# примет ради совместимости, но применит предупреждение и ничего не сделает.
+# Поэтому здесь они закомментированы — чтобы не создавать ложного впечатления.
+
+# --- Точки входа: только loopback, как и раньше -----------------------------
+listen: 127.0.0.1:8080        # HTTP + CONNECT прокси
+socks_listen: 127.0.0.1:1070  # SOCKS5 — БЕЗ аутентификации, любой локальный
+                              # процесс пользуется им как выходом. Пустое
+                              # значение теперь отвергается при старте с
+                              # понятной ошибкой, а не падением bind.
+pac_listen: 127.0.0.1:8081    # http://127.0.0.1:8081/proxy.pac
+
+mask_domain: yandex.ru
+
+# Убрали shaped (не работает на этом DPI) и direct = fail-closed на уровне ядра:
+# если все движки упали, соединения рвутся, а не уходят в прямой доступ с настоящим SNI.
+# На этой сети это ломает обычные сайты, поэтому direct оставлен, а
+# fail-closed сделан в браузере — чекбоксом расширения (см. README.md).
+engines: [mirror, relay, tor, direct]
+
+# --- TUN: в этой сборке отсутствует -----------------------------------------
+# Оригинальное ядро умело поднимать TUN-интерфейс (`obhod up`), но в этой
+# сборке такой команды и пакета internal/tun нет. Блок ниже ядро примет
+# (для совместимости со старыми конфигами) и напечатает предупреждение, но
+# маршруты и DNS не изменит. Держим его закомментированным, чтобы никто не
+# решил, что защита включена.
+# tun:
+#   name: auto
+#   address: 10.111.0.2/24
+#   dns: 10.111.0.1
+#   mtu: 1400
+#   quic: block
+#   quic_via: ""
+#   routes: []
+#   block_ports: [25, 137, 138, 139, 445, 3389]
+
+# --- DNS --------------------------------------------------------------------
+dns:
+  mode: doh
+  servers:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+    - https://dns.quad9.net/dns-query
+  bootstrap: [1.1.1.1, 8.8.8.8, 9.9.9.9]
+  # Ключевая правка. true = при недоступности DoH obhod молча резолвит через
+  # системный DNS, то есть открытым UDP/53: провайдер видит все имена ровно
+  # в тот момент, когда защита и нужна. false — имена не уходят в открытый DNS
+  # никогда; ценой того, что часть сайтов не откроется, пока DoH недоступен.
+  # Ядро теперь различает RCODE: SERVFAIL/REFUSED переживаются вторым проходом
+  # по всем серверам, NXDOMAIN не гонится в отравленный системный резолв, а
+  # неудача кэшируется на 15 с.
+  #
+  # Живой замер на этой сети: провайдер УМЕЕТ рефьюзить DoH выборочно
+  # (RCodeRefused на messaging.youtube.com и pagead2.googlesyndication.com),
+  # а YouTube показывает «нет подключения», если любой из этих хостов недоступен
+  # — то есть false ломает главный сценарий. Поэтому true + явное логирование
+  # утечки: DoH отрабатывает первым, открытый UDP включается только когда все
+  # DoH-серверы реально отказали.
+  system_fallback: true
+  timeout: 6s
+
+# --- Фронт и терминация TLS -------------------------------------------------
+front:
+  enabled: true
+  terminate: true
+  # ECH на этой сети бесполезен: по живым замерам DPI выбрасывает TLS-записи
+  # с content type 45 (ech_outer_extensions), поэтому stdlib-ECH не доживает до
+  # конца handshake, а деньги на лишние round-trip тратятся.
+  ech: false
+  ca_dir: ""
+  rules:
+    - match: [youtube.com, "*.youtube.com", ytimg.com, "*.ytimg.com", googlevideo.com, "*.googlevideo.com", ggpht.com, "*.ggpht.com", googleusercontent.com, "*.googleusercontent.com"]
+      sni: google.com
+      # auto: сначала IP цели, а если TLS не сложился за 1.2 с — параллельно
+      # IP фронта (google.com). DPI блокирует адреса i.ytimg.com целиком, но
+      # Google отдаёт картинку с любого своего GFE по настоящему :authority.
+      # target — старое поведение (только IP цели), front — только IP фронта.
+      dial: auto
+    - match:                   # не-Google сайты, которые пропускают чужой SNI,
+        - github.com           # но требуют подключения к своему IP (Fastly,
+        - githubusercontent.com # BBC, DW, Reddit, Archive, Twitch, Docker)
+        - githubassets.com
+        - github.io
+        - github.blog
+        - reddit.com
+        - redd.it
+        - redditmedia.com
+        - redditstatic.com
+        - archive.org
+        - bbc.com
+        - bbc.co.uk
+        - bbci.co.uk
+        - dw.com
+        - twitch.tv
+        - ttvnw.net
+        - docker.com
+        - docker.io
+      sni: google.com
+      dial: target             # только IP цели: IP google.com их не обслуживает
+
+# --- Свой выход: единственный путь убрать root CA совсем -------------------
+# Пока обход держится на терминации TLS, локальный корневой CA обязателен и
+# ослабляет доверие всей машины. Свой CONNECT-фронт (nginx/caddy/xray на VPS)
+# даёт обход без вскрытия TLS: тогда ставите terminate: false и удаляете CA из
+# хранилища доверия. По замеренной модели блокировок дроп keyed только по SNI,
+# адрес назначения не важен — соединение со своим IP и SNI маскировки пройдёт.
+relay:
+  addr: ""                   # host:port вашего фронта
+  front_sni: yandex.ru
+  auth: ""                   # user:password — с empty auth фронт = открытый прокси
+  insecure: false            # не отключать проверку: вместо true используйте ca_file
+  ca_file: ""
+  headers: {}
+
+socks:
+  tor: 127.0.0.1:9150
+  xray: ""
+  snowflake: ""
+
+# zapret: движка в этой сборке нет (в engines его тоже нет). Блок принимается
+# ради совместимости и игнорируется с предупреждением.
+# zapret:
+#   enabled: false
+#   binary: ""
+#   args: []
+#   probe_addr: ""
+#   unit: ""
+
+xray:
+  enabled: false
+  binary: ""
+  args: [run, -c, /etc/xray/config.json]
+  probe_addr: 127.0.0.1:10808
+  unit: xray
+
+tor:
+  enabled: false
+  binary: ""
+  args: []
+  probe_addr: 127.0.0.1:9150
+  unit: tor
+
+probes:
+  interval: 3m
+  fail_limit: 3
+  canaries: ["yandex.ru:443", "google.com:443", "cloudflare.com:443"]
+                             # чем проверяем живость mirror: маска и эти адреса
+  targets:                   # зарезервировано: эта сборка цели не проверяет
+    - https://torproject.org/
+    - https://www.eff.org/
+
+classifier:
+  mode: auto
+  list_file: ""
+  always_direct:
+    - "*.yandex.ru"
+    - "*.yandex.net"
+    - "*.vk.com"
+    - "*.mail.ru"
+    - "*.google.com"
+    - "*.cloudflare.com"
+    - "*.apple.com"
+  tor_hosts:                 # сайты, которые не принимают чужой SNI (421/403):
+                             # для них первым пробуется Tor, если он запущен
+                             # (Tor Browser слушает SOCKS на 127.0.0.1:9150)
+    - rutracker.org
+    - rutracker.net
+    - rutracker.cc
+    - meduza.io
+    - theins.ru
+    - novayagazeta.eu
+    - themoscowtimes.com
+    - bellingcat.com
+    - rferl.org
+    - svoboda.org
+    - twitter.com
+    - x.com
+    - facebook.com
+    - instagram.com
+    - cdninstagram.com
+    - fbcdn.net
+    - discord.com
+    - discord.gg
+    - discordapp.com
+    - discordapp.net
+    - linkedin.com
+    - licdn.com
+    - openai.com
+    - chatgpt.com
+    - huggingface.co
+    - torproject.org
+    - protonvpn.com
+    - npmjs.com
+    - npmjs.org
+    - registry.npmjs.org
+
+state_path: ""
+
+# В логе 179 из 201 строк — level=WARN с host=<адрес> неудачных CONNECT, то
+# есть плоский список посещённых адресов с таймстампами. error глушит их;
+# для диагностики временно верните info и сразу возвращайте error.
+log: error

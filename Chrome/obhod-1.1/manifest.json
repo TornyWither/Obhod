@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "obhod",
+  "version": "1.1",
+  "description": "Переключает браузер на локальный obhod: подмена SNI через фронт и обход по PAC-списку. Fail-closed и loopback-ограничение прокси.",
+  "permissions": ["proxy", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "obhod" }
+}

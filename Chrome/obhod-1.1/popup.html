@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="Copyright (c) 2026 Obhod. All rights reserved.">
+<title>obhod</title>
+<style>
+  body { font: 13px/1.45 -apple-system, system-ui, sans-serif; margin: 0; width: 330px; color: #1c1c1e; }
+  .pad { padding: 12px; }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  label { display: block; margin: 8px 0 2px; color: #6b6b70; }
+  input[type=text], input[type=number] { width: 100%; box-sizing: border-box; padding: 5px 6px; border: 1px solid #c8c8cc; border-radius: 6px; }
+  input[type=number] { width: 88px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  button { margin-top: 12px; width: 100%; padding: 7px; border: 0; border-radius: 7px; background: #0a7d3c; color: #fff; font-size: 13px; }
+  #status { margin-top: 8px; padding: 6px 8px; border-radius: 6px; background: #f2f2f4; color: #48484c; min-height: 16px; }
+  #status.bad { background: #fdecec; color: #a3251f; }
+  .hint { margin-top: 8px; color: #86868b; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="pad">
+  <h1>obhod</h1>
+  <div class="row">
+    <input id="enabled" type="checkbox">
+    <label for="enabled" style="margin:0;color:#1c1c1e">Браузер через obhod</label>
+  </div>
+  <div class="row">
+    <input id="mandatory" type="checkbox">
+    <label for="mandatory" style="margin:0;color:#1c1c1e">Fail-closed: без obhod не выходить в сеть</label>
+  </div>
+  <div class="row">
+    <input id="mode-pac" type="radio" name="mode" value="pac">
+    <label for="mode-pac" style="margin:0;color:#1c1c1e">по PAC (рекомендуется)</label>
+  </div>
+  <div>
+    <input id="pacUrl" type="text" spellcheck="false">
+  </div>
+  <div class="row">
+    <input id="mode-fixed" type="radio" name="mode" value="fixed">
+    <label for="mode-fixed" style="margin:0;color:#1c1c1e">фиксированный прокси</label>
+  </div>
+  <div class="row">
+    <input id="host" type="text" spellcheck="false">
+    <input id="port" type="number" min="1" max="65535">
+  </div>
+  <label for="bypass">не трогать (только для фиксированного режима)</label>
+  <div>
+    <input id="bypass" type="text" spellcheck="false">
+  </div>
+  <button id="save">Сохранить и применить</button>
+  <div id="status">проверка…</div>
+  <div class="hint">Нужен запущенный прокси: <code>obhod proxy</code>, а чтобы не держать
+    терминал — на macOS/Linux <code>obhod service install</code>, на Windows
+    <code>setup-obhod.ps1</code>. Локальный CA обязан быть добавлен в доверенные
+    (<code>obhod ca</code>), иначе браузер сообщит ошибку сертификата.</div>
+  <div class="hint">Fail-closed снимает тихий откат на прямой доступ, когда obhod
+    упал, — зато без него браузер не открывает ничего. Ставьте его, только когда
+    прокси поднят сервисом, а не «в терминале на минуту». Прокси и PAC принимаются
+    лишь на 127.0.0.1/localhost: на другой адрес настройки не применятся.</div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
