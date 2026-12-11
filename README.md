@@ -71,7 +71,7 @@
 В конфиг уже добавлены популярные сайты, недоступные в РФ напрямую.
 
 **Работают сразу, через встроенный фронт** (проверено):
-
+- Youtube (`youtube.com`);
 - GitHub — включая Gist, GitHub Pages, `raw.githubusercontent.com`,
   `githubassets.com` и остальные поддомены;
 - Reddit — включая `old.reddit.com`, `redd.it` и статику;
