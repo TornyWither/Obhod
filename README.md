@@ -80,14 +80,15 @@
 - Deutsche Welle (`dw.com`);
 - Twitch;
 - Docker Hub (`docker.com`, `docker.io`).
+- Discord
 
 **Идут через Tor, если он запущен** (эти площадки не принимают чужой SNI):
 
 - Rutracker (`rutracker.org`, `rutracker.net`, `rutracker.cc`);
 - Meduza, The Insider, Novaya Gazeta Europe, The Moscow Times, Bellingcat,
   RFE/RL, Svoboda;
-- Twitter/X, Facebook, Instagram, Discord, LinkedIn;
-- OpenAI/ChatGPT, Hugging Face, Tor Project, ProtonVPN, npm.
+- Twitter/X, Facebook, Instagram, LinkedIn;
+- OpenAI/ChatGPT, Tor Project, ProtonVPN, npm.
 
 Чтобы вторая группа открывалась, установите **Tor Browser**
 (https://www.torproject.org/download/) и оставьте его запущенным: Obhod
