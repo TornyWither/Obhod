@@ -60,7 +60,7 @@ Chrome/Chromium:
   RFE/RL, Svoboda, Twitter/X, Facebook, Instagram, Discord, LinkedIn,
   OpenAI/ChatGPT, Hugging Face, Tor Project, ProtonVPN, npm.
 
-Для второй группы нужен Tor Browser (https://www.torproject.org/download/):
+Для второй группы нужен Tor Browser (https://www.torproject.org/download/), для MacOS рекомендую Orbot(вручную пропишите socks 5 адрес):
 установите, запустите и оставьте открытым. Obhod направит эти сайты через
 его SOCKS 127.0.0.1:9150. Без Tor они идут обычным путём и могут не
 открыться. Tor в комплект не входит и
