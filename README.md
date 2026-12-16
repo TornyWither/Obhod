@@ -54,7 +54,6 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 | [Chrome/obhod-1.1-chrome.zip](Chrome/obhod-1.1-chrome.zip) | Расширение для Chrome/Chromium одним архивом |
 | [Chrome/obhod-1.1](Chrome/obhod-1.1) | То же расширение распакованным |
 | [Chrome/README-Chrome.txt](Chrome/README-Chrome.txt) | Подробная инструкция для Chrome |
-| [README.txt](README.txt) | Полное текстовое описание релиза |
 | [LICENSE.txt](LICENSE.txt) | Лицензия и авторские права |
 | [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) | Уведомления о Tor и сторонних компонентах |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | Контрольные суммы файлов |
@@ -90,6 +89,7 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 **Работают через встроенный фронт** (проверено на живой сети):
 
+- YouTube (`youtube.com`, `ytimg.com`, `googlevideo.com`) — для него и создавался фронт;
 - GitHub — включая `gist.github.com`, GitHub Pages, `raw.githubusercontent.com`,
   `githubassets.com` и остальные поддомены;
 - Reddit — включая `old.reddit.com`, `redd.it` и статику;
@@ -118,6 +118,10 @@ Browser уже запущен — использует его. Встроенн�
 замените список. Можно использовать obfs4/Snowflake — бинарники PT входят в
 комплект. Подробнее: раздел «Встроенный Tor». Список сайтов настраивается в
 `classifier.tor_hosts` и `front.rules` конфига.
+
+Если хочется использовать именно внешний Tor, на macOS подойдёт Orbot или Tor
+Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.0 это
+необязательно: Tor уже встроен.
 
 ## Требования
 
@@ -227,6 +231,14 @@ tor_hosts)»; по умолчанию он включён.
 | `tor.bridges` | ванильные мосты | Строки мостов; можно с префиксом `Bridge` или без |
 | `tor.bootstrap_timeout` | `120s` | Сколько ждать `Bootstrapped 100%` |
 | `tor.timeout` | `30s` | Бюджет одной попытки через Tor |
+
+Текущие ванильные мосты (их можно заменить в `tor.bridges`):
+
+```text
+5.181.50.11:443 03B5F4874A5D69364E072AA201048CFCFDA04ED4
+24.23.174.66:29780 82F414A41E7F64BCAD1BF4AC22F4566932C54947
+89.58.36.68:8790 B7D89D52813BD425DDCF107F0F71F834D2DF720C
+```
 
 При старте встроенного Tor приложение ждёт именно `Bootstrapped 100%`, а не
 просто открытия SOCKS-порта. Если Tor Browser уже запущен и слушает 9150, в
