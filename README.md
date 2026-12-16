@@ -98,6 +98,7 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 - Deutsche Welle (`dw.com`);
 - Twitch;
 - Docker Hub (`docker.com`, `docker.io`).
+- Discord
 
 **Идут через Tor** (площадки Cloudflare/Meta не принимают чужой SNI — им
 нужен отдельный выход):
@@ -105,8 +106,8 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 - Rutracker (`rutracker.org`, `rutracker.net`, `rutracker.cc`);
 - Meduza, The Insider, Novaya Gazeta Europe, The Moscow Times, Bellingcat,
   RFE/RL, Svoboda;
-- Twitter/X, Facebook, Instagram, Discord, LinkedIn;
-- OpenAI/ChatGPT, Hugging Face, Tor Project, ProtonVPN, npm.
+- Twitter/X, Facebook, Instagram, LinkedIn;
+- OpenAI/ChatGPT, Tor Project, ProtonVPN, npm.
 
 В текущей сборке Tor уже **встроен** (официальный Tor Expert Bundle):
 устанавливать Tor Browser не нужно. При `tor.mode: auto` приложение само
