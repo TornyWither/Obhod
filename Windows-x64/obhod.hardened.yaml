@@ -66,6 +66,11 @@ dns:
   # DoH-серверы реально отказали.
   system_fallback: true
   timeout: 6s
+  # Внешний SNI для DoH. Сервер остаётся прежним (облако/Google/Quad9), но в
+  # ClientHello показывается mask_domain, а сертификат проверяется и по SNI, и
+  # по имени DoH-сервера. Это скрывает имя DoH-сервера от SNI-фильтра, но не
+  # адрес назначения. off = обычный SNI DoH-сервера.
+  front_sni: yandex.ru
 
 # --- Фронт и терминация TLS -------------------------------------------------
 front:
@@ -76,9 +81,15 @@ front:
   # конца handshake, а деньги на лишние round-trip тратятся.
   ech: false
   ca_dir: ""
+  # Фрагментация TLS-рукопожатия по TCP. Проверено: на этой сети DPI её
+  # пропускает, поэтому по умолчанию выключено. Оставлено для других сетей.
+  fragment: false
   rules:
     - match: [youtube.com, "*.youtube.com", ytimg.com, "*.ytimg.com", googlevideo.com, "*.googlevideo.com", ggpht.com, "*.ggpht.com", googleusercontent.com, "*.googleusercontent.com"]
       sni: google.com
+      # Запасные SNI. Если DPI начнёт резать google.com, рукопожатие уйдёт на
+      # yandex.ru/mail.ru; удачный SNI запоминается для хоста до перезапуска.
+      sni_alt: [yandex.ru, mail.ru]
       # auto: сначала IP цели, а если TLS не сложился за 1.2 с — параллельно
       # IP фронта (google.com). DPI блокирует адреса i.ytimg.com целиком, но
       # Google отдаёт картинку с любого своего GFE по настоящему :authority.
@@ -104,6 +115,7 @@ front:
         - docker.com
         - docker.io
       sni: google.com
+      sni_alt: [yandex.ru, mail.ru]
       dial: target             # только IP цели: IP google.com их не обслуживает
 
 # --- Свой выход: единственный путь убрать root CA совсем -------------------
@@ -142,11 +154,24 @@ xray:
   unit: xray
 
 tor:
-  enabled: false
+  enabled: true
+  # auto: если 127.0.0.1:9150 уже слушается (Tor Browser) — используем его,
+  # иначе запускаем встроенный Tor из ресурсов приложения.
+  mode: auto
   binary: ""
   args: []
   probe_addr: 127.0.0.1:9150
   unit: tor
+  dir: ""                    # пусто = Resources/tor (macOS) или tor/ (Windows)
+  data_dir: ""               # пусто = <каталог state>/tor
+  use_bridges: true
+  # Ванильные мосты. Замените на свои, если эти перестанут работать.
+  bridges:
+    - "5.181.50.11:443 03B5F4874A5D69364E072AA201048CFCFDA04ED4"
+    - "24.23.174.66:29780 82F414A41E7F64BCAD1BF4AC22F4566932C54947"
+    - "89.58.36.68:8790 B7D89D52813BD425DDCF107F0F71F834D2DF720C"
+  bootstrap_timeout: 120s
+  timeout: 30s
 
 probes:
   interval: 3m
@@ -156,6 +181,12 @@ probes:
   targets:                   # зарезервировано: эта сборка цели не проверяет
     - https://torproject.org/
     - https://www.eff.org/
+  # Фоновая «браузерная» активность. 0 = выключено. Это не скрывает IP и не
+  # маскирует прокси; при ограничениях на иностранный трафик лучше оставить 0.
+  cover_interval: 0s
+  cover_urls:
+    - https://www.youtube.com/generate_204
+    - https://github.com/robots.txt
 
 classifier:
   mode: auto

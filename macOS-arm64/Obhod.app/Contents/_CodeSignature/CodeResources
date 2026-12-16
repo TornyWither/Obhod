@@ -10,7 +10,63 @@
 		</data>
 		<key>Resources/obhod.hardened.yaml</key>
 		<data>
-		f1VVL3QvzTIMuSJQihxmD9jQWVo=
+		uerTbdsLHjmaHvbJWuT0TDNZfs8=
+		</data>
+		<key>Resources/tor/README.txt</key>
+		<data>
+		Q6FCUoskO8Xl3fqrZSVAgZBBL0Y=
+		</data>
+		<key>Resources/tor/docs/conjure.txt</key>
+		<data>
+		QvLefHysiHBl+AEyj0bwv/m3Kos=
+		</data>
+		<key>Resources/tor/docs/libevent.txt</key>
+		<data>
+		DzdTdLh3VQreLgAZBaH5ybcShxQ=
+		</data>
+		<key>Resources/tor/docs/lyrebird.txt</key>
+		<data>
+		JUYfjC4b2o3ONdHkE+ezvmeFDzY=
+		</data>
+		<key>Resources/tor/docs/openssl.txt</key>
+		<data>
+		xcimj0uAkps+ZvBU83u54WB4hH8=
+		</data>
+		<key>Resources/tor/docs/tor.txt</key>
+		<data>
+		p1ftSLM/IK1CJFjopzRwAX5ILrk=
+		</data>
+		<key>Resources/tor/geoip</key>
+		<data>
+		DYRw/G9en0KKohf6eAruC2F4c2U=
+		</data>
+		<key>Resources/tor/geoip6</key>
+		<data>
+		NfuREQjhpHkxFGLKt1ArgVTlAj8=
+		</data>
+		<key>Resources/tor/libevent-2.1.7.dylib</key>
+		<data>
+		wadgE6jMwssFf/FOsrJXZBjG5MQ=
+		</data>
+		<key>Resources/tor/pluggable_transports/README.CONJURE.md</key>
+		<data>
+		FZ+lihHBOXZulBH6KXnuw9JmGxQ=
+		</data>
+		<key>Resources/tor/pluggable_transports/conjure-client</key>
+		<data>
+		JtCDA/uMjqs0vYdAYd1K1FFjb4E=
+		</data>
+		<key>Resources/tor/pluggable_transports/lyrebird</key>
+		<data>
+		iUX+5/n6HjveFeZ48xXmaK74tRk=
+		</data>
+		<key>Resources/tor/pluggable_transports/pt_config.json</key>
+		<data>
+		wpb3C/vIJeCYc+j6WHwEH13dKxE=
+		</data>
+		<key>Resources/tor/tor</key>
+		<data>
+		oQePMYhgcIZveWtxLycSXeezKKA=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -19,10 +75,10 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Xh4SjoPcvQpqVJlaJRjDxlcDr3U=
+			2ozV+MbAJYwMsum9L/ViGum7MG8=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"5e1e128e83dcbd0a6a54995a2518c3c65703af75"</string>
+			<string>cdhash H"da8cd5f8c6c0258c0cb2e9bd2ff5621ae9bb306f"</string>
 		</dict>
 		<key>Resources/AppIcon.icns</key>
 		<dict>
@@ -35,7 +91,105 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			cjtj0Gf394POJ1xXr5BVGaFZmQiGBDK/BnXvFVymi5M=
+			7RItRm8xUwyLSaEVX7KVXgVO938A7cdQGMQl9HEveC8=
+			</data>
+		</dict>
+		<key>Resources/tor/README.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4N6R37B9Awg8s32u3HyvXOxEKVu+CLduD5cThFoKZJs=
+			</data>
+		</dict>
+		<key>Resources/tor/docs/conjure.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BSJUHjUF1maTNPbrSI1P3pxK8iNNrsExcKDPTUbZnpI=
+			</data>
+		</dict>
+		<key>Resources/tor/docs/libevent.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/wLv/JszHtzaw4fRmGkb+j5XXn0kStEMuCaqUe8IVnA=
+			</data>
+		</dict>
+		<key>Resources/tor/docs/lyrebird.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5U93WX+YTFctiZ+Zjbot0ooWw4f5aPNUVMgE7sqEBvI=
+			</data>
+		</dict>
+		<key>Resources/tor/docs/openssl.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fVRQyy0UJlG4r6MVtfI478gF2tgn2RujZ9hRa8nUnno=
+			</data>
+		</dict>
+		<key>Resources/tor/docs/tor.txt</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XcKeowLMddtttKfIjXtdRji04PXx0ubSHOcfcHRwt2Y=
+			</data>
+		</dict>
+		<key>Resources/tor/geoip</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eobtwm7gF6WHdaU3Cw0nJ0IDKIyGATSq4jt/xso1gBs=
+			</data>
+		</dict>
+		<key>Resources/tor/geoip6</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8Ovq3j/0hZ1VCGVEF759/W6TxlcPmqSROZqVxGGZ4mM=
+			</data>
+		</dict>
+		<key>Resources/tor/libevent-2.1.7.dylib</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			O6C5H1JYEu1Y+A96EOs5rPeV2K1QCSlntxiiNf/wuhQ=
+			</data>
+		</dict>
+		<key>Resources/tor/pluggable_transports/README.CONJURE.md</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9+khHdDgCJyToKhDKf7UGyrHuYhTFHW16yyG04rWTWw=
+			</data>
+		</dict>
+		<key>Resources/tor/pluggable_transports/conjure-client</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			45WrzSH+mkV5SweGI8dGPvdbeBvIazusIS1S5bjrdto=
+			</data>
+		</dict>
+		<key>Resources/tor/pluggable_transports/lyrebird</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vNAh94mgPwkm/IRJUyJFmV1ByiMT5zMzYKapauL6jAI=
+			</data>
+		</dict>
+		<key>Resources/tor/pluggable_transports/pt_config.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			L3zwOXEOlrcOp9RUc7kF+abOmotl6fA+JQcTWujHVAc=
+			</data>
+		</dict>
+		<key>Resources/tor/tor</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			y54tEzE7JCUHJugNzC2bwIt1M3zotVWalyMpgQ/FU5U=
 			</data>
 		</dict>
 	</dict>
