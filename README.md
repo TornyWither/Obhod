@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.0</b></p>
+<p align="center"><b>Версия 0.2.1</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -61,10 +61,11 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
 
-## Что нового в 0.2.0
+## Что нового в 0.2.1
 
 - встроенный Tor Expert Bundle — Tor Browser устанавливать не нужно;
 - Tor включается и выключается в настройках приложения (по умолчанию включён);
+- в настройках можно редактировать мосты Tor и список сайтов для Tor;
 - ванильные мосты уже прописаны, поддержка obfs4/Snowflake/WebTunnel в комплекте;
 - TLS-отпечаток Chrome (uTLS), пул внешних SNI, SNI для DoH;
 - инструкция, как добавить свой сайт в Tor, — ниже.
@@ -121,7 +122,7 @@ Browser уже запущен — использует его. Встроенн�
 `classifier.tor_hosts` и `front.rules` конфига.
 
 Если хочется использовать именно внешний Tor, на macOS подойдёт Orbot или Tor
-Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.0 это
+Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.1 это
 необязательно: Tor уже встроен.
 
 ## Требования
@@ -220,7 +221,8 @@ IP.
 нужно.
 
 В окне «Настройки» есть переключатель «Tor (встроенный; для сайтов из
-tor_hosts)»; по умолчанию он включён.
+tor_hosts)»; по умолчанию он включён. Там же — поля «Мосты Tor» и «Сайты для
+Tor»: мосты и домены вводятся по одному на строку.
 
 | Параметр | По умолчанию | Смысл |
 |---|---|---|
@@ -261,6 +263,11 @@ Tor не меняет правило «через Tor идут только `cla
 Tor используется только для списка `classifier.tor_hosts`. Если сайт не
 открывается через встроенный фронт (обычно Cloudflare/Meta отвечают `421/403`
 или рвут TLS), добавьте его в этот список.
+
+**Проще всего** — в настройках приложения: «Настройки» → поле «Сайты для Tor» →
+добавьте домен (по одному на строке) → «Сохранить». Приложение перезапишет
+`classifier.tor_hosts` и перезапустит ядро. Поле «Мосты Tor» устроено так же.
+Ниже описан ручной способ через конфиг.
 
 1. Убедитесь, что Tor включён: меню **«Настройки»** → **«Tor (встроенный)»**
    или `tor.enabled: true` в конфиге.
@@ -455,6 +462,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.0 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.1 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.

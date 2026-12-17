@@ -7,11 +7,11 @@ d57704a2427ad6994c2172b4d4f1a7531916cdea516d0153539f26a0c5bb252b  ./Chrome/obhod
 c1ed0a5e00fe9f1996071af1a9a9f6571d6d7b89436c03da5a953ff227503548  ./Chrome/obhod-1.1/popup.html
 41a433c160f1964ba79fbfbd908935568cca252064803e7f75cc02d2adf0b8aa  ./Chrome/obhod-1.1/popup.js
 004b7bf884c2f282fc9397cdeb8bc2d2d9db0d192b7ec66fa80c60410ca5c365  ./LICENSE.txt
-7eb46f3190e3a9e36a6785d39fbf1d1d4d9d32877f1a835a9d5c5fec8b0fc32f  ./README.md
-1b8a6a085cd00e4d3e8ff65801e2bf5a6c3f64e9baf645448a9277c86444fce6  ./THIRD_PARTY_NOTICES.txt
-fea5813ba09d43c8941f9b475b438a5dbbee1ad33425df7bbcd743409ab07041  ./Windows-x64/Obhod.exe
-29acc72524b074d0ae82b148ebeebaba9db762b155a847895ba32b4007675165  ./Windows-x64/README-Windows.txt
-4129111d128f6844704ce3d92c3d7726d205a37fca4044ab6fb89e31fe1c6212  ./Windows-x64/obhod-windows-amd64.exe
+c9b068cf9e63347d18365a00fa5043e5fdada266fd7c7a1327b9faf524b4fc16  ./README.md
+bf53dabdaa9523e3439b86a25a05d3398fda9770ef8794675facb05f419f2a70  ./THIRD_PARTY_NOTICES.txt
+6d41d8161cd06f07bf7ba27cd25cb83bab8350d0eb43d24ba708c06f82916920  ./Windows-x64/Obhod.exe
+bc2e080196d4849f5f3c89c1725ea0f82613367ac2a83dffff0a0f8332f007d0  ./Windows-x64/README-Windows.txt
+22b87f22c3f5585c1b7f179980d8f72acf1feef1cedbfb6978328fb7561794eb  ./Windows-x64/obhod-windows-amd64.exe
 ed122d466f31530c8b49a1155fb2955e054ef77f00edc75018c425f4712f782f  ./Windows-x64/obhod.hardened.yaml
 e0de91dfb07d03083cb37daedc7caf5cec44295bbe08b76e0f9713845a0a649b  ./Windows-x64/tor/README.txt
 0522541e3505d6669334f6eb488d4fde9c4af2234daec13170a0cf4d46d99e92  ./Windows-x64/tor/docs/conjure.txt
@@ -29,9 +29,9 @@ a4db7e0d98079297231b804dee9f530face815bc1127b19636a158eef77a417c  ./Windows-x64/
 e3660a89d41c9edd39c0c6137cfbe4db636063e95d1877df747e6070bd4e6b7c  ./Windows-x64/tor/tor-gencert.exe
 67a4e82af0ff88e04d0cda06d185ce9f140001f182d485295f6e0442925abf43  ./Windows-x64/tor/tor.exe
 415ec09223ae64992f071605add4c64fe36eff70ce641cafbeb74da965d0e91e  ./icon.png
-b146ea1adfcd94eec62527b9c0e34c7777faa8d17ec4186573ddc1addb4d7a76  ./macOS-arm64/Obhod.app/Contents/Info.plist
-6710ca47431446a72df1f01ce902d1930a68dc4eacaa41127367cd2dde2c5711  ./macOS-arm64/Obhod.app/Contents/MacOS/ObhodApp
-f9effde3e6663bb70d39410f7a5ef196810b95049a2be266340c1e3efef7a68a  ./macOS-arm64/Obhod.app/Contents/MacOS/obhod
+968717ab7edb7ecfd346bac270d40ce4396917bb51a89ae9bf785fa01e35b1c2  ./macOS-arm64/Obhod.app/Contents/Info.plist
+8df1e48010bfa1992568c3ffd6b615bb278bbb165d060e06977318620f65b284  ./macOS-arm64/Obhod.app/Contents/MacOS/ObhodApp
+40fd755110a758e3c9ffcb6509c1e186610cde34ed9e9464f253568c8ac6a5ec  ./macOS-arm64/Obhod.app/Contents/MacOS/obhod
 549b9199a9d9cb04e63ed73ee7d43ba57e2eb6dffc655764ac72a75d89c9769d  ./macOS-arm64/Obhod.app/Contents/Resources/AppIcon.icns
 ed122d466f31530c8b49a1155fb2955e054ef77f00edc75018c425f4712f782f  ./macOS-arm64/Obhod.app/Contents/Resources/obhod.hardened.yaml
 e0de91dfb07d03083cb37daedc7caf5cec44295bbe08b76e0f9713845a0a649b  ./macOS-arm64/Obhod.app/Contents/Resources/tor/README.txt
@@ -48,5 +48,5 @@ e395abcd21fe9a45794b078623c7463ef75b781bc86b3bac212d52e5b8eb76da  ./macOS-arm64/
 bcd021f789a03f0926fc8449532245995d41ca2313e7333360a6a96ae2fa8c02  ./macOS-arm64/Obhod.app/Contents/Resources/tor/pluggable_transports/lyrebird
 2f7cf039710e96b70ea7d45473b905f9a6ce9a8b65e9f03e2507135ae8c75407  ./macOS-arm64/Obhod.app/Contents/Resources/tor/pluggable_transports/pt_config.json
 cb9e2d13313b24250726e80dcc2d9bc08b75337ce8b5559a972329810fc55395  ./macOS-arm64/Obhod.app/Contents/Resources/tor/tor
-9915450f68d7c42bf99d03ae3eb2b7efe0a91a53e761b2b3ebe271897b5a480a  ./macOS-arm64/Obhod.app/Contents/_CodeSignature/CodeResources
-3377114449820e53b39525a236f62785009d4c8074a73a3f9002b3e2a8cd2222  ./macOS-arm64/README-macOS.txt
+eb42e77b2424307c37afa185fae7a49821d390cbbac1a914a61b5da59e19eb10  ./macOS-arm64/Obhod.app/Contents/_CodeSignature/CodeResources
+ae23414eb65f7737314b1c7c4f74b90ea1322ed34dfb024ba382163506cecbb2  ./macOS-arm64/README-macOS.txt
