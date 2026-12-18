@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.2</b></p>
+<p align="center"><b>Версия 0.2.3</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -61,12 +61,13 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
 
-## Что нового в 0.2.2
+## Что нового в 0.2.3
 
 - встроенный Tor Expert Bundle — Tor Browser устанавливать не нужно;
 - Tor включается и выключается в настройках приложения (по умолчанию включён);
 - в настройках можно редактировать мосты Tor и список сайтов для Tor;
 - исправлено окно «Показать логи» на macOS (раньше поле было нулевого размера и выглядело пустым);
+- Tor больше не используется для сайтов вне `classifier.tor_hosts` (из-за этого ломались стримы Twitch и другие тяжёлые потоки);
 - ванильные мосты уже прописаны, поддержка obfs4/Snowflake/WebTunnel в комплекте;
 - TLS-отпечаток Chrome (uTLS), пул внешних SNI, SNI для DoH;
 - инструкция, как добавить свой сайт в Tor, — ниже.
@@ -123,7 +124,7 @@ Browser уже запущен — использует его. Встроенн�
 `classifier.tor_hosts` и `front.rules` конфига.
 
 Если хочется использовать именно внешний Tor, на macOS подойдёт Orbot или Tor
-Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.2 это
+Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.3 это
 необязательно: Tor уже встроен.
 
 ## Требования
@@ -443,6 +444,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.2 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.3 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.
