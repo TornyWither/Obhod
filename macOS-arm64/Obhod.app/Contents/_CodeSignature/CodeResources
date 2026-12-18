@@ -10,7 +10,7 @@
 		</data>
 		<key>Resources/obhod.hardened.yaml</key>
 		<data>
-		iFzVXKwBxLQQjOdcRLy9hf+FV0o=
+		KSeNMK/ujU/pdRX1v5/kGmgF6aM=
 		</data>
 		<key>Resources/tor/README.txt</key>
 		<data>
@@ -75,10 +75,10 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			TGMYO7k/UgOXnBq70UnBPdZXggI=
+			61x9bPoWJ77DMAGyV9897IcwxC4=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"4c63183bb93f5203979c1abbd149c13dd6578202"</string>
+			<string>cdhash H"eb5c7d6cfa1627bec33001b257df3dec8730c42e"</string>
 		</dict>
 		<key>Resources/AppIcon.icns</key>
 		<dict>
@@ -91,7 +91,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JJrY2yjA9pk7pGSPMVNEWrSxGvUNJLcC29gO7+RrAro=
+			tP5Ju7M2TnNbEg3oBKdWAi6h5eJLdikuTA31vUa+C0A=
 			</data>
 		</dict>
 		<key>Resources/tor/README.txt</key>

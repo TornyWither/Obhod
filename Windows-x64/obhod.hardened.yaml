@@ -111,7 +111,8 @@ front:
         - bbci.co.uk
         - dw.com
         - twitch.tv
-        - ttvnw.net
+        # ttvnw.net сюда НЕ входит: usher/playlist/hls — это CloudFront,
+        # чужой SNI он не принимает, а настоящий проходит напрямую.
         - docker.com
         - docker.io
       sni: google.com
