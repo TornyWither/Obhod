@@ -232,6 +232,13 @@ classifier:
     - npmjs.com
     - npmjs.org
     - registry.npmjs.org
+    # Видеоплатформы, которые в этой сети не резолвятся или режутся по SNI:
+    # без Tor страница не открывается вообще. Их CDN (dmcdn.net, odycdn.com)
+    # остаются на прямом пути, поэтому само видео идёт быстро.
+    - dailymotion.com
+    - odysee.com
+    - rumble.com
+    - tiktok.com
 
 state_path: ""
 

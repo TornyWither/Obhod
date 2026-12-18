@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.4</b></p>
+<p align="center"><b>Версия 0.2.5</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -61,12 +61,13 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
 
-## Что нового в 0.2.4
+## Что нового в 0.2.5
 
 - встроенный Tor Expert Bundle — Tor Browser устанавливать не нужно;
 - Tor включается и выключается в настройках приложения (по умолчанию включён);
 - в настройках можно редактировать мосты Tor и список сайтов для Tor;
 - движок, который уже провалился на хосте или его CDN-семействе, уходит в конец перебора — стримы Twitch (HLS на CloudFront) больше не ждут по 15 секунд неприменимый mirror;
+- если ни один локальный путь не сработал (DNS-блокировка, SNI-фильтр), последняя попытка идёт через Tor: имя домена передаётся SOCKS5 как TYPEDOMAIN, поэтому Tor резолвит его сам. Так открываются Dailymotion, Rumble, Odysee и другие площадки, которые в этой сети не резолвятся;
 - исправлено окно «Показать логи» на macOS (раньше поле было нулевого размера и выглядело пустым);
 - Tor больше не используется для сайтов вне `classifier.tor_hosts`;
 - ванильные мосты уже прописаны, поддержка obfs4/Snowflake/WebTunnel в комплекте;
@@ -105,19 +106,25 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 - Discord
 
 **Идут через Tor** (площадки Cloudflare/Meta не принимают чужой SNI — им
-нужен отдельный выход):
+нужен отдельный выход, либо они не резолвятся в этой сети):
 
 - Rutracker (`rutracker.org`, `rutracker.net`, `rutracker.cc`);
 - Meduza, The Insider, Novaya Gazeta Europe, The Moscow Times, Bellingcat,
   RFE/RL, Svoboda;
 - Twitter/X, Facebook, Instagram, LinkedIn;
-- OpenAI/ChatGPT, Tor Project, ProtonVPN, npm.
+- OpenAI/ChatGPT, Tor Project, ProtonVPN, npm;
+- Dailymotion, Odysee, Rumble, TikTok — здесь через Tor идёт только страница,
+  а видеосегменты с их CDN (`dmcdn.net`, `odycdn.com`) — напрямую, поэтому
+  видео не тормозит.
 
 В текущей сборке Tor уже **встроен** (официальный Tor Expert Bundle):
 устанавливать Tor Browser не нужно. При `tor.mode: auto` приложение само
 запускает встроенный Tor, если `127.0.0.1:9150` ещё не слушается; если Tor
 Browser уже запущен — использует его. Встроенный Tor работает только для
-сайтов из `classifier.tor_hosts`, остальные идут обычным путём.
+сайтов из `classifier.tor_hosts`, остальные идут обычным путём. Если ни один
+локальный путь не сработал (DNS-блокировка, SNI-фильтр), ядро делает последнюю
+попытку через Tor: имя уходит SOCKS5 как TYPEDOMAIN, и резолвит его выходной
+узел.
 
 Ванильные мосты уже прописаны в `tor.bridges`; если они перестанут работать,
 замените список. Можно использовать obfs4/Snowflake — бинарники PT входят в
@@ -125,7 +132,7 @@ Browser уже запущен — использует его. Встроенн�
 `classifier.tor_hosts` и `front.rules` конфига.
 
 Если хочется использовать именно внешний Tor, на macOS подойдёт Orbot или Tor
-Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.4 это
+Browser; при `tor.mode: auto` он будет выбран, если слушает 9150. В 0.2.5 это
 необязательно: Tor уже встроен.
 
 ## Требования
@@ -445,6 +452,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.4 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.5 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.
