@@ -175,6 +175,7 @@ tor:
   timeout: 30s
 
 probes:
+  adaptive: true  # После успешных проверок увеличивать паузу до 15 минут.
   interval: 3m
   fail_limit: 3
   canaries: ["yandex.ru:443", "google.com:443", "cloudflare.com:443"]

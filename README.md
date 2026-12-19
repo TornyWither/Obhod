@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.7</b></p>
+<p align="center"><b>Версия 0.2.8</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -51,8 +51,8 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 | [Windows-x64/obhod.hardened.yaml](Windows-x64/obhod.hardened.yaml) | Шаблон настроек |
 | [Windows-x64/tor/](Windows-x64/tor/) | Встроенный Tor: бинарь, geoip, PT и лицензии. Папку нужно скачивать целиком. |
 | [Windows-x64/README-Windows.txt](Windows-x64/README-Windows.txt) | Подробная инструкция для Windows |
-| [Chrome/obhod-1.1-chrome.zip](Chrome/obhod-1.1-chrome.zip) | Расширение для Chrome/Chromium одним архивом |
-| [Chrome/obhod-1.1](Chrome/obhod-1.1) | То же расширение распакованным |
+| [Chrome/obhod-1.2-chrome.zip](Chrome/obhod-1.2-chrome.zip) | Расширение для Chrome/Chromium одним архивом |
+| [Chrome/obhod-1.2](Chrome/obhod-1.2) | То же расширение распакованным |
 | [Chrome/README-Chrome.txt](Chrome/README-Chrome.txt) | Подробная инструкция для Chrome |
 | [LICENSE.txt](LICENSE.txt) | Лицензия и авторские права |
 | [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) | Уведомления о Tor и сторонних компонентах |
@@ -60,6 +60,16 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
+
+## Что нового в 0.2.8
+
+- Одновременные обращения к одному домену используют общий результат DNS.
+- После нескольких успешных проверок всех движков пауза между проверками постепенно растёт с 3 до 15 минут. При ошибке возвращается исходный интервал. Для фиксированного расписания укажите `adaptive: false` в разделе `probes`.
+- В журнале уровня `info` виден объём данных между приложениями и локальным HTTP/SOCKS5-прокси с начала сеанса. В него входят служебные байты прокси. Расход у провайдера может отличаться.
+- Исправлены остановка туннелей и сохранение состояния при сбоях. Сетевые запросы больше не ждут завершения записи статистики на диск.
+- Обновлены меню macOS и Windows и панель расширения Chrome 1.2. Новых разрешений расширению не требуется.
+
+Качество медиа остаётся прежним. Приложение сохраняет согласованное клиентом и сервером сжатие. Размер экономии зависит от нагрузки.
 
 ## Что нового в 0.2.7
 
@@ -176,7 +186,7 @@ Browser; при `tor.mode: auto` он будет выбран, если слуш
 
 1. Запустите Obhod для macOS или Windows.
 2. Откройте `chrome://extensions`, включите «Режим разработчика»,
-   нажмите «Загрузить распакованное» и выберите папку `Chrome/obhod-1.1`.
+   нажмите «Загрузить распакованное» и выберите папку `Chrome/obhod-1.2`.
 3. Закрепите иконку, откройте попап, включите «Браузер через obhod» и нажмите
    «Сохранить и применить».
 
@@ -454,6 +464,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.7 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.8 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.
