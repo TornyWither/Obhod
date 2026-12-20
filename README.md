@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.8</b></p>
+<p align="center"><b>Версия 0.2.9</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -60,6 +60,12 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
+
+## Что нового в 0.2.9
+
+- Сбой одного узла GoogleVideo больше не меняет приоритет маршрута для других узлов. Для проблемного узла срок ограничения сокращён до 15 секунд.
+- Если сервер GoogleVideo за 10 секунд не прислал заголовки, прокси один раз повторяет GET или HEAD без тела на отдельном соединении с сохранением диапазона байтов.
+- Если чтение видеоданных остановилось на 10 секунд, прокси прерывает поток, чтобы плеер мог запросить сегмент заново. Общая длительность воспроизведения не ограничена.
 
 ## Что нового в 0.2.8
 
@@ -464,6 +470,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.8 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.9 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.
