@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.9</b></p>
+<p align="center"><b>Версия 0.2.10</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -60,6 +60,12 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
+
+## Что нового в 0.2.10
+
+- При обрыве загрузки сегмента GoogleVideo прокси может продолжить её с первого недостающего байта. Для этого сервер должен подтвердить точный диапазон и ту же версию файла по сильному ETag.
+- Если данные не совпадают, прокси прерывает ответ, чтобы плеер мог запросить сегмент заново.
+- Новые записи диагностики содержат код ответа, число полученных байтов и тип сбоя без адресов видео.
 
 ## Что нового в 0.2.9
 
@@ -470,6 +476,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.9 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.10 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.
