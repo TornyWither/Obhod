@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.2.10</b></p>
+<p align="center"><b>Версия 0.2.11</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -60,6 +60,12 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
+
+## Что нового в 0.2.11
+
+- Включите **Экономию международного трафика**, чтобы предпочитать российские адреса видеосервисов из ответа DNS. При отказе соединения ядро сразу пробует следующий адрес. Для сбойного IP приоритет снижается на 30 секунд.
+- Месячная оценка TCP показывает трафик РФ, других стран и неопределённых адресов. Отметки 30, 40, 45 и 50 ГБ ничего не блокируют.
+- Режим выключен по умолчанию. IP-геолокация не определяет тарификацию оператора. [Как это работает](macOS-arm64/Traffic.txt).
 
 ## Что нового в 0.2.10
 
@@ -476,6 +482,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.2.10 build bundles a
+certificates locally, and does not collect telemetry. The 0.2.11 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.
