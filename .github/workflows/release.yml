@@ -1,0 +1,25 @@
+name: Publish Obhod 0.3.0
+on:
+  push:
+    branches: [publish-obhod-030]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e37b94847fa6834e131acf533c7bddc0acfea801
+          persist-credentials: false
+      - run: |
+          sha256sum --check SHA256SUMS.txt
+          mkdir dist
+          zip -qr dist/Obhod-0.3.0-macOS-arm64.zip macOS-arm64
+          zip -qr dist/Obhod-0.3.0-Windows-x64.zip Windows-x64
+          cd dist
+          sha256sum *.zip > SHA256SUMS.txt
+          gh release create v0.3.0 --verify-tag --latest --title 'Obhod 0.3.0 · macOS и Windows' --notes 'Пять профилей, выбор адресов CDN, диагностика и дополнительные настройки приватности. YouTube без приоритета Tor. Тарификация зависит от оператора.' *.zip SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TornyWither/Obhod
