@@ -1,0 +1,19 @@
+name: Publish Obhod 0.4.1
+on:
+  push:
+    branches: [release-041]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum --check SHA256SUMS.txt
+          gh release create v0.4.1 --verify-tag --latest --title 'Obhod 0.4.1 · macOS и Windows' --notes 'Обновление безопасности ядра 0.4.1. Исправлены GO-2026-6888 и GO-2026-6865. / Security update for Brotli and compress. [Проверка / Report](https://github.com/TornyWither/Obhod/blob/v0.4.1/SECURITY-AUDIT.md)' Obhod-0.4.1-Windows-x64.zip Obhod-0.4.1-macOS-arm64.zip SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TornyWither/Obhod
