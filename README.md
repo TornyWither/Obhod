@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.4.0</b></p>
+<p align="center"><b>Версия 0.4.1</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -44,7 +44,7 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 ## Что скачать
 
-[macOS · Apple Silicon](https://github.com/TornyWither/Obhod/releases/download/v0.4.0/Obhod-0.4.0-macOS-arm64.zip) · [Windows · x64](https://github.com/TornyWither/Obhod/releases/download/v0.4.0/Obhod-0.4.0-Windows-x64.zip)
+[macOS · Apple Silicon](https://github.com/TornyWither/Obhod/releases/download/v0.4.1/Obhod-0.4.1-macOS-arm64.zip) · [Windows · x64](https://github.com/TornyWither/Obhod/releases/download/v0.4.1/Obhod-0.4.1-Windows-x64.zip)
 
 | Файл | Что это |
 |---|---|
@@ -65,7 +65,13 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
 
-## Что нового в 0.4.0
+## Что нового в 0.4.1
+
+Обновили библиотеки распаковки Brotli и compress. Исправлены два риска отказа при обработке сжатых данных. [Результаты проверки](SECURITY-AUDIT.md).
+
+**English** · Security update for Brotli and compress.
+
+### Возможности версии 0.4.0
 
 Экономия трафика, оптимизация видео, приватность и диагностика работают одновременно. В настройках можно отдельно редактировать сайты и имена SNI для обычных и потоковых сервисов. Предпочтение российских IP включено по умолчанию. Его можно отключить независимо от языка интерфейса.
 
@@ -498,6 +504,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.4.0 build bundles a
+certificates locally, and does not collect telemetry. The 0.4.1 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.

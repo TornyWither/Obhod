@@ -1,4 +1,4 @@
-Obhod 0.4.0   /   Site rules
+Obhod 0.4.1   /   Site rules
 
 The interface follows the system language. English is used outside Russian-language systems.
 Open Settings → Site rules. Enter one or more domains per field, separated by spaces or new lines. Include only hostnames. The first SNI is preferred, the others are backups. Streaming rules take priority. Delete entries to remove them or reset the lists to restore the defaults. Saving replaces the YAML front rules for this app.
@@ -13,7 +13,7 @@ Local TLS processing requires a trusted local CA. Some services reject alternate
 
 OBHOD ДЛЯ macOS (APPLE SILICON)
 ===============================
-Версия ядра: 0.4.0
+Версия ядра: 0.4.1
 Дата сборки: 27.12.2026
 
 1. О ПРОГРАММЕ
