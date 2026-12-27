@@ -4,7 +4,7 @@
 
 <h1 align="center">Obhod</h1>
 
-<p align="center"><b>Версия 0.3.0</b></p>
+<p align="center"><b>Версия 0.4.0</b></p>
 
 <p align="center">
   <b>Локальный прокси для доступа к сайтам, которые недоступны напрямую.</b><br>
@@ -42,6 +42,8 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 
 ## Что скачать
 
+[macOS · Apple Silicon](https://github.com/TornyWither/Obhod/releases/download/v0.4.0/Obhod-0.4.0-macOS-arm64.zip) · [Windows · x64](https://github.com/TornyWither/Obhod/releases/download/v0.4.0/Obhod-0.4.0-Windows-x64.zip)
+
 | Файл | Что это |
 |---|---|
 | [macOS-arm64/Obhod.app](macOS-arm64/Obhod.app) | Приложение для macOS (Apple Silicon). Ядро, Tor, шаблон настроек и лицензии внутри бандла. |
@@ -61,11 +63,13 @@ Windows и расширения для Chrome/Chromium. Можно пользо�
 > `Obhod.app` и `Windows-x64/tor/` — это папки: скачивайте их целиком.
 > Для Windows нужны все файлы из `Windows-x64/`, включая папку `tor/`.
 
-## Что нового в 0.3.0
+## Что нового в 0.4.0
 
-Пять профилей позволяют выбрать автоматический режим, приватность, экономию, видео или диагностику. Видеопрофиль учитывает скорость доступных адресов CDN. Качество выбирает плеер. Счётчик видит только часть соединений и не предсказывает тарификацию оператора.
+Экономия трафика, оптимизация видео, приватность и диагностика работают одновременно. В настройках можно отдельно редактировать сайты и имена SNI для обычных и потоковых сервисов. Предпочтение российских IP включено по умолчанию. Его можно отключить независимо от языка интерфейса.
 
-В режиме приватности ядро запрашивает DNS HTTPS для ECH на собственных TLS-соединениях. Для ODoH нужны отдельные посредник и резолвер с актуальной конфигурацией. MASQUE требует совместимого сервера для UDP/443. При сбое возможен прямой маршрут. Эти функции не скрывают весь трафик устройства и не меняют страну назначения.
+**English** · Open Settings → Site rules to edit site lists and SNI names for browsing and streaming. Prefer Russian IP addresses is on by default. Turn it off for selection based on availability and speed. The app follows the system language.
+
+Для ODoH нужны отдельные посредник и резолвер с актуальной конфигурацией. MASQUE требует совместимого сервера для UDP/443. При сбое возможен прямой маршрут. Эти функции не скрывают весь трафик устройства и не меняют страну назначения.
 
 Параметры сервисов задаются в services.json рядом с obhod.yaml. MASQUE доступен через SOCKS5 UDP ASSOCIATE. Поля JSON необязательны. Укажите HTTPS-адреса odoh_proxy и odoh_target, odoh_config в Base64 (ObliviousDoHConfigContents) и адрес masque. Выбирайте доверенные серверы.
 
@@ -492,6 +496,6 @@ Get-FileHash -Algorithm SHA256 <файл>
 
 **Obhod** is a ready-to-run local proxy for macOS (Apple Silicon), Windows (x64)
 and Chromium browsers. It binds to `127.0.0.1`, keeps settings, logs and
-certificates locally, and does not collect telemetry. The 0.3.0 build bundles a
+certificates locally, and does not collect telemetry. The 0.4.0 build bundles a
 Tor Expert Bundle; Tor can be enabled/disabled in Settings (on by default).
 Proprietary license; source code is not included in this repository.

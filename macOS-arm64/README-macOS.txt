@@ -1,7 +1,20 @@
+Obhod 0.4.0   /   Site rules
+
+The interface follows the system language. English is used outside Russian-language systems.
+Open Settings → Site rules. Enter one or more domains per field, separated by spaces or new lines. Include only hostnames. The first SNI is preferred, the others are backups. Streaming rules take priority. Delete entries to remove them or reset the lists to restore the defaults. Saving replaces the YAML front rules for this app.
+
+Prefer Russian IP addresses is on by default. Turn it off to prioritise availability and measured speed without a regional preference. This setting does not detect your country or determine how an ISP bills traffic.
+Local TLS processing requires a trusted local CA. Some services reject alternate names. Privacy features, caching, video optimisation and diagnostics work together where supported. ODoH and MASQUE require trusted endpoints in services.json next to obhod.yaml. A direct fallback is possible.
+
+Правила сайтов
+
+Откройте «Настройки» → «Правила сайтов». Домены разделяются пробелами и переносами строк. Укажите имя без протокола и порта. Первый SNI основной, остальные запасные. При совпадении списков приоритет у видео. Удалите ненужные строки или восстановите исходные списки. При сохранении списки заменяют правила front.rules из YAML для приложения.
+Приоритет российских адресов включён по умолчанию. Если его отключить, адреса выбираются по доступности и скорости без регионального предпочтения. Страна пользователя не определяется. Совместимость с заменой SNI зависит от сервиса.
+
 OBHOD ДЛЯ macOS (APPLE SILICON)
 ===============================
-Версия ядра: 0.3.0
-Дата сборки: 26.12.2026
+Версия ядра: 0.4.0
+Дата сборки: 27.12.2026
 
 1. О ПРОГРАММЕ
 ---------------
