@@ -1,0 +1,21 @@
+name: Publish Obhod 0.4.0
+on:
+  push:
+    branches: [publish-obhod-040]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum --check SHA256SUMS.txt
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+          gh release create v0.4.0 --verify-tag --latest --title 'Obhod 0.4.0 · macOS и Windows' --notes 'Единые настройки, отдельные списки сайтов и SNI для видео, русский и английский интерфейс. Приоритет российских IP включён по умолчанию и отключается в настройках. / Unified settings, editable site and streaming rules, English and Russian UI.' *.zip SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TornyWither/Obhod

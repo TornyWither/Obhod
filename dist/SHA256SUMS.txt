@@ -1,0 +1,2 @@
+818f25802edf97f6fa8d7a62363d07b94e6d238fcb6277d56bc4f722a0985151  Obhod-0.4.0-Windows-x64.zip
+9ee87c1b1a1570c2ee867e5b8a7912eee2f3aa9cddc3e6ece18cc57ed0368ea0  Obhod-0.4.0-macOS-arm64.zip
