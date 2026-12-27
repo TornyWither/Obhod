@@ -1,0 +1,41 @@
+name: Verify public releases with Microsoft Defender
+on:
+  push:
+    branches: [verify-public-040-130]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify published assets without checking out the repository
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $status = Get-MpComputerStatus
+          $status | Select-Object AMEngineVersion, AntivirusEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated
+          if (!$status.AntivirusEnabled -or !$status.AntivirusSignatureVersion) { throw 'Defender unavailable' }
+          $scanner = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+          $dir = Join-Path $env:RUNNER_TEMP 'Obhod'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $files = @{
+            'Obhod/releases/download/v0.4.0/Obhod-0.4.0-Windows-x64.zip' = '818f25802edf97f6fa8d7a62363d07b94e6d238fcb6277d56bc4f722a0985151'
+            'Obhod/releases/download/v0.4.0/Obhod-0.4.0-macOS-arm64.zip' = '9ee87c1b1a1570c2ee867e5b8a7912eee2f3aa9cddc3e6ece18cc57ed0368ea0'
+            'Obhod-on-Android-TV/releases/download/v1.3.0/ObhodTV.apk' = '8107579923bda4a044e95a45666ee163e785df42f3ac68bf14d95f6449773238'
+          }
+          foreach ($url in $files.Keys) {
+            $name = Split-Path $url -Leaf
+            $path = Join-Path $dir $name
+            Invoke-WebRequest "https://github.com/TornyWither/$url" -OutFile $path
+            if ((Get-FileHash $path).Hash -ne $files[$url]) { throw "Digest mismatch $name" }
+            Write-Output "$name $($files[$url])"
+            [IO.Compression.ZipFile]::ExtractToDirectory($path, "$path.contents")
+          }
+          & $scanner -Scan -ScanType 3 -File $dir -DisableRemediation
+          if ($LASTEXITCODE -ne 0) { throw "Scan failed or detection reported ($LASTEXITCODE)" }
+          foreach ($url in $files.Keys) {
+            if ((Get-FileHash (Join-Path $dir (Split-Path $url -Leaf))).Hash -ne $files[$url]) { throw 'File changed' }
+          }
+          if (Get-MpThreatDetection) { throw 'Review Defender detections' }
+          Write-Output 'Scan completed. No detections reported.'
